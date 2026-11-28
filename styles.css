@@ -780,6 +780,14 @@ body {
   gap: 4px;
 }
 
+.price-installments {
+  font-family: var(--font-serif);
+  font-size: 1.45rem;
+  font-weight: 700;
+  color: var(--color-wine-dark);
+  margin-right: 2px;
+}
+
 .price-currency {
   font-family: var(--font-serif);
   font-size: 1.6rem;
@@ -796,7 +804,7 @@ body {
 }
 
 .price-billing-type {
-  font-size: 0.82rem;
+  font-size: 0.95rem;
   font-weight: 600;
   color: var(--color-gold-dark);
   margin-top: 2px;

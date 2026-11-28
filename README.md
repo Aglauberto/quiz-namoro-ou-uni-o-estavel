@@ -48,8 +48,8 @@ npx serve .
    - **Mockup 3D realista em CSS/SVG** do **Guia Prático: Namoro ou União Estável?** (PDF de 21 páginas).
    - 30 perguntas e respostas sobre direitos, patrimônio e contratos.
    - Autoria: **Bertolina Sueli**, advogada e mediadora judicial.
-   - Preço: **R$ 29,90** (pagamento único).
-   - Botão de Checkout: **QUERO ACESSAR MEU GUIA**.
+   - Preço: **9x de R$ 12,74** ou **R$ 97,00 à vista**.
+   - Botão de Checkout com link oficial do Hotmart.
    - Selos de segurança e disclaimer obrigatório.
 
 ---
