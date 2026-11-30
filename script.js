@@ -14,7 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     totalSteps: 9,
     answers: {},
     isTransitioning: false,
-    history: [1]
+    history: [1],
+    quizStartTracked: false,
+    quizCompleteTracked: false
   };
 
   // Elementos do DOM
@@ -170,6 +172,15 @@ document.addEventListener('DOMContentLoaded', () => {
         if (!state.history.includes(targetStep)) {
           state.history.push(targetStep);
         }
+
+        // Rastreamento Meta Ads: QuizComplete ao alcançar a tela de resultado (Screen 9)
+        if (targetStep === 9 && !state.quizCompleteTracked) {
+          state.quizCompleteTracked = true;
+          if (typeof window.fbq === 'function') {
+            window.fbq('trackCustom', 'QuizComplete');
+          }
+        }
+
         updateHeader();
         state.isTransitioning = false;
       }, 160);
@@ -248,6 +259,14 @@ document.addEventListener('DOMContentLoaded', () => {
       // Executa som nítido de click/check instantâneo
       playClickSound();
 
+      // Rastreamento Meta Ads: QuizStart na primeira resposta (uma única vez por tentativa)
+      if (!state.quizStartTracked) {
+        state.quizStartTracked = true;
+        if (typeof window.fbq === 'function') {
+          window.fbq('trackCustom', 'QuizStart');
+        }
+      }
+
       // Desmarca outras opções da mesma tela
       const siblings = screen.querySelectorAll('.quiz-option');
       siblings.forEach(s => s.classList.remove('selected'));
@@ -274,4 +293,54 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Inicialização do Header
   updateHeader();
+
+  // Preservação de parâmetros de origem até o checkout (Hotmart / Meta)
+  const CHECKOUT_BASE_URL = 'https://pay.hotmart.com/J108570932T?bid=1795890583166';
+  const DEFAULT_FUNNEL = 'namoro_quiz';
+  const ALLOWED_PARAMS = [
+    'utm_source',
+    'utm_medium',
+    'utm_campaign',
+    'utm_content',
+    'utm_term',
+    'src',
+    'sck',
+    'fbclid'
+  ];
+
+  function buildCheckoutUrl(baseUrl, defaultFunnel) {
+    try {
+      const url = new URL(baseUrl);
+      const currentParams = new URLSearchParams(window.location.search);
+
+      ALLOWED_PARAMS.forEach((param) => {
+        if (currentParams.has(param)) {
+          const val = currentParams.get(param);
+          if (val) {
+            if (param === 'src' || param === 'sck') {
+              url.searchParams.set(param, `${val}_${defaultFunnel}`);
+            } else {
+              url.searchParams.set(param, val);
+            }
+          }
+        }
+      });
+
+      if (!url.searchParams.has('src')) {
+        url.searchParams.set('src', defaultFunnel);
+      }
+      if (!url.searchParams.has('sck')) {
+        url.searchParams.set('sck', defaultFunnel);
+      }
+
+      return url.toString();
+    } catch (e) {
+      return baseUrl;
+    }
+  }
+
+  const btnCheckout = document.getElementById('btnCheckout');
+  if (btnCheckout) {
+    btnCheckout.href = buildCheckoutUrl(btnCheckout.href || CHECKOUT_BASE_URL, DEFAULT_FUNNEL);
+  }
 });
