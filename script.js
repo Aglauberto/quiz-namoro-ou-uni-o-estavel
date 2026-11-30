@@ -296,7 +296,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
   // Preservação de parâmetros de origem até o checkout (Hotmart / Meta)
   const CHECKOUT_BASE_URL = 'https://pay.hotmart.com/J108570932T?bid=1795890583166';
-  const DEFAULT_FUNNEL = 'namoro_quiz';
+  const DEFAULT_FUNNEL = 'namoro-quiz';
   const ALLOWED_PARAMS = [
     'utm_source',
     'utm_medium',
@@ -318,7 +318,7 @@ document.addEventListener('DOMContentLoaded', () => {
           const val = currentParams.get(param);
           if (val) {
             if (param === 'src' || param === 'sck') {
-              url.searchParams.set(param, `${val}_${defaultFunnel}`);
+              url.searchParams.set(param, `${val}-${defaultFunnel}`);
             } else {
               url.searchParams.set(param, val);
             }
